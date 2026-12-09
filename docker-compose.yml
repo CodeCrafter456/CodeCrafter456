@@ -1,0 +1,13 @@
+services:
+  db:
+    image: postgres:16
+    environment: {POSTGRES_USER: careeriq, POSTGRES_PASSWORD: careeriq, POSTGRES_DB: careeriq}
+    volumes: [pgdata:/var/lib/postgresql/data]
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment: {DATABASE_URL: "postgresql+asyncpg://careeriq:careeriq@db/careeriq"}
+    ports: ["8000:8000"]
+    depends_on: [db]
+    # for stricter sandbox isolation add: network_mode none on a dedicated runner service
+volumes: {pgdata: {}}
